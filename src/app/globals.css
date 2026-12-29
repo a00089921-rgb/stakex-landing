@@ -225,8 +225,13 @@ h1, h2, h3 {
 
 /* Hero */
 .hero {
-  padding: 88px 0 80px;
-  background: radial-gradient(circle at 50% 0%, #f1f5f9 0%, #ffffff 70%);
+  padding: 92px 0 84px;
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(241, 245, 249, 0.9) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  background-position: 0 0, center top;
 }
 
 .hero-centered {
@@ -282,11 +287,14 @@ h1, h2, h3 {
 }
 
 .hero h1 {
-  font-size: clamp(2.5rem, 4.5vw, 3.6rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.5rem, 4.8vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
   margin-bottom: 20px;
+  background: linear-gradient(180deg, #0f172a 0%, #334155 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .text-muted-heading {
@@ -795,8 +803,21 @@ h1, h2, h3 {
     display: inline-flex;
   }
 
-  .hero {
-    padding: 64px 0 56px;
+  .hero-mini-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 14px 12px;
+    width: 100%;
+  }
+
+  .hero-mini-bar span {
+    white-space: nowrap;
+    font-size: 0.7rem;
+  }
+
+  .mini-sep {
+    display: none;
   }
 
   .section {
