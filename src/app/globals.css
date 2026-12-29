@@ -803,6 +803,25 @@ h1, h2, h3 {
     display: inline-flex;
   }
 
+  .trust-inner {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    text-align: center;
+  }
+
+  .trust-inner span:not(.trust-dot) {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.76rem;
+  }
+
+  .trust-dot {
+    display: none;
+  }
+
   .hero-mini-bar {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
