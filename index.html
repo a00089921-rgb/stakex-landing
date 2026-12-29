@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StakeX — Simple, Sober &amp; Smart Trading Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="StakeX Home">
+        <span class="brand-light">STAKE</span><span class="brand-accent">X</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#markets">Markets</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#security">Security</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#waitlist" class="btn btn-ghost">Sign In</a>
+        <a href="#waitlist" class="btn btn-primary">Get Early Access</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Next-Gen Trading Infrastructure
+          </div>
+          <h1>Trade with clarity, speed, and zero clutter.</h1>
+          <p class="hero-subtitle">
+            StakeX brings institutional-grade execution, transparent pricing, and a calm, distraction-free workspace built for modern traders.
+          </p>
+          <div class="hero-cta">
+            <a href="#waitlist" class="btn btn-primary btn-lg">Start Trading</a>
+            <a href="#features" class="btn btn-outline btn-lg">Explore Platform</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-value">0.02s</span>
+              <span class="stat-label">Avg. Execution</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-value">120+</span>
+              <span class="stat-label">Global Markets</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-value">99.99%</span>
+              <span class="stat-label">Uptime SLA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Light Trading Preview Card -->
+        <div class="hero-card" aria-label="Market Overview Preview">
+          <div class="card-header">
+            <div>
+              <span class="card-eyebrow">Live Portfolio</span>
+              <h2 class="card-title">$48,250.80</h2>
+            </div>
+            <span class="pill pill-positive">+4.82% Today</span>
+          </div>
+          <div class="mini-chart" aria-hidden="true">
+            <svg viewBox="0 0 320 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E11D48" stop-opacity="0.14" />
+                  <stop offset="100%" stop-color="#E11D48" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <path d="M0 72 C35 68, 55 52, 85 56 C115 60, 135 34, 165 38 C195 42, 220 20, 250 24 C280 28, 295 10, 320 8 L320 90 L0 90 Z" fill="url(#chartFill)" />
+              <path d="M0 72 C35 68, 55 52, 85 56 C115 60, 135 34, 165 38 C195 42, 220 20, 250 24 C280 28, 295 10, 320 8" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="asset-list" id="markets">
+            <div class="asset-row">
+              <div class="asset-info">
+                <span class="asset-symbol">BTC / USD</span>
+                <span class="asset-name">Bitcoin</span>
+              </div>
+              <div class="asset-price">
+                <span class="price">$94,120.00</span>
+                <span class="change positive">+2.41%</span>
+              </div>
+            </div>
+            <div class="asset-row">
+              <div class="asset-info">
+                <span class="asset-symbol">ETH / USD</span>
+                <span class="asset-name">Ethereum</span>
+              </div>
+              <div class="asset-price">
+                <span class="price">$3,418.50</span>
+                <span class="change positive">+1.85%</span>
+              </div>
+            </div>
+            <div class="asset-row">
+              <div class="asset-info">
+                <span class="asset-symbol">NIFTY 50</span>
+                <span class="asset-name">Index</span>
+              </div>
+              <div class="asset-price">
+                <span class="price">24,180.25</span>
+                <span class="change negative">-0.32%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Why StakeX</span>
+          <h2>Designed for focus, built for performance.</h2>
+          <p>Every element is crafted to help you make informed decisions without visual noise.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Instant Order Execution</h3>
+            <p>Low-latency routing ensures your market and limit orders fill at the price you expect.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Clean Analytics</h3>
+            <p>Track P&amp;L, risk exposure, and allocation in a sober, easy-to-read dashboard.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Transparent Fees</h3>
+            <p>Flat, predictable fee structure with zero hidden spreads or surprise charges.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🔔</div>
+            <h3>Smart Price Alerts</h3>
+            <p>Set custom thresholds and get notified the moment your target levels are reached.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Simple Onboarding</span>
+          <h2>Start trading in three simple steps.</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Create Your Account</h3>
+            <p>Sign up in under two minutes with streamlined verification.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Fund Securely</h3>
+            <p>Deposit via bank transfer, UPI, or supported digital wallets with zero deposit fees.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Execute &amp; Track</h3>
+            <p>Place orders effortlessly and monitor your portfolio in real time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security & Trust -->
+    <section id="security" class="section section-alt">
+      <div class="container security-box">
+        <div>
+          <span class="section-eyebrow">Security First</span>
+          <h2>Your capital and data, protected at every layer.</h2>
+          <p>
+            StakeX uses 256-bit encryption, multi-factor authentication, and segregated custody accounts so your assets remain safe and accessible only to you.
+          </p>
+        </div>
+        <div class="security-badges">
+          <div class="sec-pill">256-bit SSL Encryption</div>
+          <div class="sec-pill">2FA &amp; Biometric Ready</div>
+          <div class="sec-pill">Segregated Custody</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Waitlist / CTA -->
+    <section id="waitlist" class="section">
+      <div class="container cta-box">
+        <h2>Ready to experience calmer, smarter trading?</h2>
+        <p>Join the early access list and get zero-fee trading for your first 30 days.</p>
+        <form class="waitlist-form" id="waitlistForm">
+          <input type="email" id="emailInput" placeholder="Enter your email address" required aria-label="Email address" />
+          <button type="submit" class="btn btn-primary btn-lg">Join Waitlist</button>
+        </form>
+        <p class="form-note" id="formMessage" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-light">STAKE</span><span class="brand-accent">X</span>
+      </div>
+      <p class="footer-copy">&copy; 2026 StakeX Trading Platform. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
