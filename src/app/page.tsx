@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import StakeXAgent from "@/components/StakeXAgent";
 
 export default function Home() {
   const [email, setEmail] = useState("");
@@ -440,6 +441,8 @@ export default function Home() {
           </p>
         </div>
       </footer>
+
+      <StakeXAgent />
     </div>
   );
 }
