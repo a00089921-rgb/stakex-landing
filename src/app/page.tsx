@@ -2,31 +2,7 @@
 
 import { useState, FormEvent } from "react";
 
-type MarketTab = "Crypto" | "Equities" | "FX";
-
-const MARKET_DATA: Record<
-  MarketTab,
-  { symbol: string; name: string; price: string; change: string; up: boolean }[]
-> = {
-  Crypto: [
-    { symbol: "BTC / USD", name: "Bitcoin Spot", price: "$94,120.00", change: "+2.41%", up: true },
-    { symbol: "ETH / USD", name: "Ethereum Spot", price: "$3,418.50", change: "+1.85%", up: true },
-    { symbol: "SOL / USD", name: "Solana Spot", price: "$198.40", change: "-0.64%", up: false },
-  ],
-  Equities: [
-    { symbol: "AAPL", name: "Apple Inc.", price: "$242.80", change: "+1.12%", up: true },
-    { symbol: "NVDA", name: "NVIDIA Corp.", price: "$138.60", change: "+3.04%", up: true },
-    { symbol: "SPX", name: "S&P 500 Index", price: "5,982.40", change: "-0.18%", up: false },
-  ],
-  FX: [
-    { symbol: "EUR / USD", name: "Euro / US Dollar", price: "1.0842", change: "+0.22%", up: true },
-    { symbol: "GBP / USD", name: "British Pound", price: "1.2715", change: "+0.15%", up: true },
-    { symbol: "USD / JPY", name: "US Dollar / Yen", price: "154.30", change: "-0.31%", up: false },
-  ],
-};
-
 export default function Home() {
-  const [activeTab, setActiveTab] = useState<MarketTab>("Crypto");
   const [email, setEmail] = useState("");
   const [formMessage, setFormMessage] = useState("");
 
@@ -51,8 +27,9 @@ export default function Home() {
           <nav className="nav-links" aria-label="Primary Navigation">
             <a href="#markets">Markets</a>
             <a href="#architecture">Platform</a>
-            <a href="#workflow">Onboarding</a>
+            <a href="#pricing">Fees</a>
             <a href="#security">Security</a>
+            <a href="#faq">FAQ</a>
           </nav>
           <div className="nav-actions">
             <a href="#waitlist" className="btn btn-ghost">Client Login</a>
@@ -62,8 +39,8 @@ export default function Home() {
       </header>
 
       <main>
-        {/* Hero */}
-        <section className="hero">
+        {/* 1. Hero */}
+        <section className="hero" id="hero">
           <div className="container hero-centered">
             <span className="hero-kicker">Institutional Trading Platform</span>
             <h1>
@@ -86,7 +63,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Institutional Trust Strip */}
+        {/* 2. Institutional Trust Strip */}
         <section className="trust-strip">
           <div className="container trust-inner">
             <span>SOC 2 Type II Certified</span>
@@ -99,8 +76,37 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Architecture / Features */}
-        <section id="architecture" className="section">
+        {/* 3. Global Markets Coverage */}
+        <section id="markets" className="section">
+          <div className="container">
+            <div className="section-head">
+              <span className="section-kicker">Global Markets</span>
+              <h2>Multi-asset access from a single account.</h2>
+              <p>Trade spot digital assets, global equities, and major FX pairs with unified margin.</p>
+            </div>
+            <div className="bento-grid">
+              <article className="bento-card">
+                <h3>Digital Assets</h3>
+                <p>BTC, ETH, SOL, and 40+ institutional spot pairs with deep order-book liquidity.</p>
+              </article>
+              <article className="bento-card">
+                <h3>US &amp; EU Equities</h3>
+                <p>Direct access to S&amp;P 500, NASDAQ, and European blue-chip equities.</p>
+              </article>
+              <article className="bento-card">
+                <h3>Foreign Exchange</h3>
+                <p>Tight institutional spreads across G10 and major currency pairs 24/5.</p>
+              </article>
+              <article className="bento-card">
+                <h3>Index &amp; Metals</h3>
+                <p>Benchmark indices and spot precious metals for balanced portfolio hedging.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Platform Architecture */}
+        <section id="architecture" className="section section-muted">
           <div className="container">
             <div className="section-head">
               <span className="section-kicker">Platform Architecture</span>
@@ -143,7 +149,83 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Onboarding */}
+        {/* 5. Execution & Liquidity */}
+        <section id="execution" className="section">
+          <div className="container split-band">
+            <div>
+              <span className="section-kicker">Execution Quality</span>
+              <h2>Deterministic fills across 120+ global venues.</h2>
+              <p className="band-copy">
+                Our matching engine aggregates top-tier liquidity providers to
+                deliver consistent price improvement and low-latency order
+                acknowledgment.
+              </p>
+            </div>
+            <div className="stat-trio">
+              <div className="stat-box">
+                <span className="stat-num">&lt; 18ms</span>
+                <span className="stat-desc">Median Routing</span>
+              </div>
+              <div className="stat-box">
+                <span className="stat-num">99.99%</span>
+                <span className="stat-desc">Core Uptime</span>
+              </div>
+              <div className="stat-box">
+                <span className="stat-num">$0</span>
+                <span className="stat-desc">Hidden Markups</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Transparent Fee Schedule */}
+        <section id="pricing" className="section section-muted">
+          <div className="container">
+            <div className="section-head">
+              <span className="section-kicker">Fee Schedule</span>
+              <h2>Simple, predictable pricing.</h2>
+              <p>No minimum balance penalties or surprise platform fees.</p>
+            </div>
+            <div className="steps-row">
+              <div className="step-item">
+                <span className="step-idx">Standard</span>
+                <h3>0.08% / 0.10%</h3>
+                <p>Maker / Taker spot execution for individual active traders.</p>
+              </div>
+              <div className="step-item">
+                <span className="step-idx">Pro</span>
+                <h3>0.04% / 0.06%</h3>
+                <p>Reduced institutional tiers for high-volume monthly accounts.</p>
+              </div>
+              <div className="step-item">
+                <span className="step-idx">Institutional</span>
+                <h3>Custom</h3>
+                <p>Dedicated liquidity lines, FIX connectivity, and custom settlement.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 7. Portfolio & Risk Analytics */}
+        <section id="analytics" className="section">
+          <div className="container split-band">
+            <div>
+              <span className="section-kicker">Portfolio Intelligence</span>
+              <h2>Clear risk visibility at every moment.</h2>
+              <p className="band-copy">
+                Track realized and unrealized P&amp;L, asset allocation, and
+                real-time margin health without exporting spreadsheets.
+              </p>
+            </div>
+            <div className="security-tags">
+              <span>Real-Time P&amp;L</span>
+              <span>Margin Health</span>
+              <span>Tax-Ready Exports</span>
+            </div>
+          </div>
+        </section>
+
+        {/* 8. Onboarding Workflow */}
         <section id="workflow" className="section section-muted">
           <div className="container">
             <div className="section-head">
@@ -170,8 +252,27 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Security */}
-        <section id="security" className="section">
+        {/* 9. API & Algorithmic Trading */}
+        <section id="api" className="section">
+          <div className="container split-band">
+            <div>
+              <span className="section-kicker">Developer &amp; Quant API</span>
+              <h2>Built for systematic strategies.</h2>
+              <p className="band-copy">
+                Connect your trading systems via low-latency REST, WebSocket
+                market data feeds, or institutional FIX 4.4 endpoints.
+              </p>
+            </div>
+            <div className="security-tags">
+              <span>REST API</span>
+              <span>WebSocket Streams</span>
+              <span>FIX 4.4</span>
+            </div>
+          </div>
+        </section>
+
+        {/* 10. Custody & Security */}
+        <section id="security" className="section section-muted">
           <div className="container security-panel">
             <div>
               <span className="section-kicker">Custody &amp; Compliance</span>
@@ -189,7 +290,35 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Waitlist */}
+        {/* 11. FAQ */}
+        <section id="faq" className="section">
+          <div className="container">
+            <div className="section-head">
+              <span className="section-kicker">Questions</span>
+              <h2>Frequently asked questions.</h2>
+            </div>
+            <div className="faq-grid">
+              <div className="step-item">
+                <h3>How are client funds held?</h3>
+                <p>All client capital is held in segregated custody accounts, separate from StakeX operating funds.</p>
+              </div>
+              <div className="step-item">
+                <h3>Which regions are supported?</h3>
+                <p>StakeX supports eligible individual and institutional clients across North America, Europe, and APAC.</p>
+              </div>
+              <div className="step-item">
+                <h3>Are there deposit or withdrawal fees?</h3>
+                <p>StakeX charges zero deposit fees on bank wires and standard digital asset transfers.</p>
+              </div>
+              <div className="step-item">
+                <h3>Can I connect algorithmic bots?</h3>
+                <p>Yes, every verified account can generate scoped API keys for automated execution.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 12. Waitlist */}
         <section id="waitlist" className="section section-muted">
           <div className="container cta-panel">
             <h2>Request early access to StakeX.</h2>
