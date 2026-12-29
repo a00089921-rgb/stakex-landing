@@ -473,7 +473,7 @@ h1, h2, h3 {
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   background: var(--bg-muted);
-  padding: 16px 0;
+  padding: 20px 0;
 }
 
 .trust-inner {
@@ -481,14 +481,21 @@ h1, h2, h3 {
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 14px;
   font-size: 0.82rem;
   font-weight: 500;
-  color: var(--text-muted);
+  color: var(--text-secondary);
+}
+
+.trust-inner span:not(.trust-dot) {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 7px 16px;
+  border-radius: 999px;
 }
 
 .trust-dot {
-  color: var(--border);
+  display: none;
 }
 
 /* Sections */
