@@ -1160,3 +1160,14 @@ h1, h2, h3 {
   opacity: 0.35;
   cursor: default;
 }
+
+@media (max-width: 640px) {
+  .ai-panel {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 84px;
+    width: auto;
+    height: min(500px, calc(100dvh - 104px));
+  }
+}
