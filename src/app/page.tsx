@@ -90,16 +90,15 @@ export default function Home() {
         {/* 1. Hero */}
         <section className="hero" id="hero">
           <div className="container hero-centered">
-            <span className="hero-kicker">Zurich · London · Global</span>
+            <div className="hero-pill">Zurich · London · Global</div>
             <h1>
-              Start with $10.
+              Invest from $10.
               <br />
-              <span className="text-muted-heading">Target 4x in two years.</span>
+              <span className="text-muted-heading">Target 4x in 2 years.</span>
             </h1>
             <p className="hero-subtitle">
-              StakeX pools your capital into institutional-grade algorithmic
-              trading strategies—built to compound steadily while you stay
-              hands-free.
+              Managed algorithmic trading built to compound your capital steadily—with
+              transparent reporting and multi-tier referral rewards.
             </p>
             <div className="hero-cta">
               <a href="#waitlist" className="btn btn-primary btn-lg">
@@ -108,6 +107,22 @@ export default function Home() {
               <a href="#strategy" className="btn btn-outline btn-lg">
                 How We Trade
               </a>
+            </div>
+            <div className="hero-mini-bar">
+              <div>
+                <strong>$10</strong>
+                <span>Min. Deposit</span>
+              </div>
+              <div className="mini-sep" />
+              <div>
+                <strong>4x</strong>
+                <span>24-Mo Target</span>
+              </div>
+              <div className="mini-sep" />
+              <div>
+                <strong>10%</strong>
+                <span>Referral Bonus</span>
+              </div>
             </div>
           </div>
         </section>

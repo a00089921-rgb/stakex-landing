@@ -225,7 +225,8 @@ h1, h2, h3 {
 
 /* Hero */
 .hero {
-  padding: 104px 0 96px;
+  padding: 88px 0 80px;
+  background: radial-gradient(circle at 50% 0%, #f1f5f9 0%, #ffffff 70%);
 }
 
 .hero-centered {
@@ -234,14 +235,50 @@ h1, h2, h3 {
   margin: 0 auto;
 }
 
-.hero-kicker {
+.hero-pill {
   display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--text-muted);
-  margin-bottom: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.hero-mini-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 36px;
+  padding: 14px 28px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.06);
+}
+
+.hero-mini-bar strong {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hero-mini-bar span {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.mini-sep {
+  width: 1px;
+  height: 28px;
+  background: var(--border);
 }
 
 .hero h1 {
