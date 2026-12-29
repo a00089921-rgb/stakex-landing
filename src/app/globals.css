@@ -614,17 +614,39 @@ body {
 }
 
 @media (max-width: 900px) {
-  .hero-grid,
   .bento-grid,
   .steps-row,
-  .security-panel {
+  .faq-grid {
     grid-template-columns: 1fr;
+  }
+
+  .split-band,
+  .security-panel,
+  .footer-inner {
     flex-direction: column;
     align-items: flex-start;
+    gap: 20px;
+  }
+
+  .stat-trio {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .stat-box {
+    flex: 1 1 140px;
   }
 
   .nav-links {
     display: none;
+  }
+
+  .hero {
+    padding: 64px 0 56px;
+  }
+
+  .section {
+    padding: 52px 0;
   }
 
   .waitlist-form {
@@ -633,5 +655,15 @@ body {
 
   .waitlist-form input {
     max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-actions .btn-ghost {
+    display: none;
+  }
+
+  .btn {
+    white-space: nowrap;
   }
 }
