@@ -5,6 +5,7 @@ import { useState, FormEvent } from "react";
 export default function Home() {
   const [email, setEmail] = useState("");
   const [formMessage, setFormMessage] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -35,7 +36,35 @@ export default function Home() {
             <a href="#waitlist" className="btn btn-ghost">Investor Login</a>
             <a href="#waitlist" className="btn btn-primary">Start Investing</a>
           </div>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            {menuOpen ? (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            ) : (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            )}
+          </button>
         </div>
+        {menuOpen && (
+          <div className="mobile-menu">
+            <div className="container mobile-menu-inner">
+              <a href="#strategy" onClick={() => setMenuOpen(false)}>Strategy</a>
+              <a href="#plans" onClick={() => setMenuOpen(false)}>Plans</a>
+              <a href="#referrals" onClick={() => setMenuOpen(false)}>Referrals</a>
+              <a href="#testimonials" onClick={() => setMenuOpen(false)}>Testimonials</a>
+              <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
+              <div className="mobile-menu-actions">
+                <a href="#waitlist" className="btn btn-outline" onClick={() => setMenuOpen(false)}>Investor Login</a>
+                <a href="#waitlist" className="btn btn-primary" onClick={() => setMenuOpen(false)}>Start Investing</a>
+              </div>
+            </div>
+          </div>
+        )}
       </header>
 
       <main>
