@@ -66,6 +66,17 @@ body {
   align-items: center;
 }
 
+.brand-logo {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.brand-logo-sm {
+  height: 28px;
+}
+
 .brand-light {
   color: #94a3b8;
 }
