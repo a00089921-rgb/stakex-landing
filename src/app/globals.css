@@ -887,8 +887,8 @@ h1, h2, h3 {
 /* StakeX AI Widget */
 .ai-widget-root {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
+  bottom: 16px;
+  right: 16px;
   z-index: 90;
   display: flex;
   flex-direction: column;
