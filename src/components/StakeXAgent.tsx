@@ -200,8 +200,11 @@ export default function StakeXAgent() {
         onClick={() => setOpen((v) => !v)}
         aria-label="Open StakeX AI Assistant"
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>Ask StakeX AI</span>
+        <span className="ai-fab-orb" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+        </span>
+        <span className="ai-fab-label">Ask StakeX AI</span>
+        <span className="ai-fab-dot" aria-hidden="true" />
       </button>
     </div>
   );
