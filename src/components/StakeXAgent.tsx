@@ -9,26 +9,17 @@ interface Message {
 }
 
 const QUICK_PROMPTS = [
-  "What is the minimum deposit?",
-  "How does the 4x target work?",
-  "Tell me about the referral program",
-  "Where is StakeX located?",
+  "Minimum deposit?",
+  "4x 24-month target?",
+  "Referral rewards?",
+  "Security & custody?",
 ];
 
 export default function StakeXAgent() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [apiKey, setApiKey] = useState(
-    process.env.NEXT_PUBLIC_GEMINI_API_KEY || ""
-  );
-  const [showKeyInput, setShowKeyInput] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      role: "assistant",
-      text: "Hello! I am the StakeX AI Assistant. Ask me anything about our $10 minimum investment, 4x 24-month target, referral program, or security.",
-    },
-  ]);
+  const [messages, setMessages] = useState<Message[]>([]);
 
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -36,9 +27,9 @@ export default function StakeXAgent() {
     if (listRef.current) {
       listRef.current.scrollTop = listRef.current.scrollHeight;
     }
-  }, [messages, open]);
+  }, [messages, loading, open]);
 
-  const askGemini = async (question: string) => {
+  const askAgent = async (question: string) => {
     const trimmed = question.trim();
     if (!trimmed || loading) return;
 
@@ -51,18 +42,11 @@ export default function StakeXAgent() {
       .map((c) => `[${c.topic}]: ${c.content}`)
       .join("\n");
 
-    const activeKey = apiKey.trim();
+    const apiKey = (process.env.NEXT_PUBLIC_GEMINI_API_KEY || "").trim();
 
-    if (!activeKey) {
-      // Grounded RAG fallback when no Gemini API key is configured
+    if (!apiKey) {
       const fallback = chunks.map((c) => c.content).join(" ");
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: "assistant",
-          text: `${fallback}\n\n(Tip: Add your Google Gemini API key via the key icon above for live Gemini 2.5 Flash responses.)`,
-        },
-      ]);
+      setMessages((prev) => [...prev, { role: "assistant", text: fallback }]);
       setLoading(false);
       return;
     }
@@ -70,7 +54,7 @@ export default function StakeXAgent() {
     try {
       const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(
-          activeKey
+          apiKey
         )}`,
         {
           method: "POST",
@@ -81,7 +65,7 @@ export default function StakeXAgent() {
                 role: "user",
                 parts: [
                   {
-                    text: `You are the official StakeX AI Assistant. Answer the user's question concisely, professionally, and accurately using ONLY the provided StakeX knowledge base context.\n\nContext:\n${contextText}\n\nUser Question: ${trimmed}`,
+                    text: `You are StakeX Intelligence, a refined, institutional-grade AI advisor for StakeX. Answer concisely, clearly, and professionally using ONLY the provided StakeX knowledge base.\n\nContext:\n${contextText}\n\nUser Question: ${trimmed}`,
                   },
                 ],
               },
@@ -93,16 +77,13 @@ export default function StakeXAgent() {
       const data = await res.json();
       const reply =
         data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-        "Sorry, I could not generate a response. Please check your Gemini API key.";
+        chunks.map((c) => c.content).join(" ");
 
       setMessages((prev) => [...prev, { role: "assistant", text: reply }]);
     } catch {
       setMessages((prev) => [
         ...prev,
-        {
-          role: "assistant",
-          text: "Network error while contacting Google Gemini. Please try again.",
-        },
+        { role: "assistant", text: chunks.map((c) => c.content).join(" ") },
       ]);
     } finally {
       setLoading(false);
@@ -111,85 +92,87 @@ export default function StakeXAgent() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    askGemini(input);
+    askAgent(input);
   };
 
   return (
     <div className="ai-widget-root">
       {open && (
-        <section className="ai-panel" aria-label="StakeX AI Assistant">
+        <section className="ai-panel" aria-label="StakeX Intelligence">
           <div className="ai-panel-header">
-            <div>
-              <div className="ai-panel-title">StakeX AI</div>
-              <div className="ai-panel-sub">Gemini RAG Assistant</div>
+            <div className="ai-header-brand">
+              <span className="ai-header-dot" aria-hidden="true" />
+              <div>
+                <div className="ai-panel-title">StakeX Intelligence</div>
+                <div className="ai-panel-sub">Online</div>
+              </div>
             </div>
-            <div className="ai-panel-controls">
-              <button
-                type="button"
-                className="ai-icon-btn"
-                title="Configure Gemini API Key"
-                onClick={() => setShowKeyInput((v) => !v)}
-                aria-label="Configure Gemini API Key"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-              </button>
-              <button
-                type="button"
-                className="ai-icon-btn"
-                title="Close"
-                onClick={() => setOpen(false)}
-                aria-label="Close AI Assistant"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              </button>
-            </div>
+            <button
+              type="button"
+              className="ai-icon-btn"
+              title="Close"
+              onClick={() => setOpen(false)}
+              aria-label="Close StakeX Intelligence"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
           </div>
-
-          {showKeyInput && (
-            <div className="ai-key-bar">
-              <input
-                type="password"
-                value={apiKey}
-                onChange={(e) => setApiKey(e.target.value)}
-                placeholder="Paste Google Gemini API Key..."
-                aria-label="Google Gemini API Key"
-              />
-            </div>
-          )}
 
           <div className="ai-messages" ref={listRef}>
-            {messages.map((m, idx) => (
-              <div key={idx} className={`ai-msg ai-msg-${m.role}`}>
-                {m.text}
+            {messages.length === 0 ? (
+              <div className="ai-empty-state">
+                <div className="ai-empty-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+                </div>
+                <h3>How can I help you today?</h3>
+                <p>Ask about our $10 entry, 4x 24-month target, or referral program.</p>
+                <div className="ai-prompt-grid">
+                  {QUICK_PROMPTS.map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      className="ai-prompt-card"
+                      onClick={() => askAgent(q)}
+                    >
+                      {q}
+                    </button>
+                  ))}
+                </div>
               </div>
-            ))}
-            {loading && <div className="ai-msg ai-msg-assistant">Thinking...</div>}
+            ) : (
+              <>
+                {messages.map((m, idx) => (
+                  <div key={idx} className={`ai-msg ai-msg-${m.role}`}>
+                    {m.text}
+                  </div>
+                ))}
+                {loading && (
+                  <div className="ai-msg ai-msg-assistant ai-typing">
+                    <span></span><span></span><span></span>
+                  </div>
+                )}
+              </>
+            )}
           </div>
 
-          <div className="ai-chips">
-            {QUICK_PROMPTS.map((q) => (
+          <form className="ai-composer-wrap" onSubmit={handleSubmit}>
+            <div className="ai-composer">
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Message StakeX Intelligence..."
+                aria-label="Message StakeX Intelligence"
+              />
               <button
-                key={q}
-                type="button"
-                className="ai-chip"
-                onClick={() => askGemini(q)}
+                type="submit"
+                className="ai-send-btn"
+                disabled={loading || !input.trim()}
+                aria-label="Send message"
               >
-                {q}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
               </button>
-            ))}
-          </div>
-
-          <form className="ai-input-row" onSubmit={handleSubmit}>
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about StakeX..."
-              aria-label="Ask StakeX AI"
-            />
-            <button type="submit" className="btn btn-primary" disabled={loading}>
-              Send
-            </button>
+            </div>
           </form>
         </section>
       )}
@@ -198,8 +181,8 @@ export default function StakeXAgent() {
         type="button"
         className="ai-fab"
         onClick={() => setOpen((v) => !v)}
-        aria-label="Open StakeX AI Assistant"
-        title="Ask StakeX AI"
+        aria-label="Open StakeX Intelligence"
+        title="StakeX Intelligence"
       >
         <span className="ai-fab-ring" aria-hidden="true" />
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
