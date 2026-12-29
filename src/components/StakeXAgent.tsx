@@ -45,8 +45,19 @@ export default function StakeXAgent() {
     const apiKey = (process.env.NEXT_PUBLIC_GEMINI_API_KEY || "").trim();
 
     if (!apiKey) {
-      const fallback = chunks.map((c) => c.content).join(" ");
-      setMessages((prev) => [...prev, { role: "assistant", text: fallback }]);
+      const lower = trimmed.toLowerCase();
+      if (/^(hi|hello|hey|hii|namaste|hola)\b/.test(lower)) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: "assistant",
+            text: "Hello! Welcome to StakeX. How can I assist you with our $10 minimum investment, 4x 24-month target, or referral program today?",
+          },
+        ]);
+      } else {
+        const best = chunks[0]?.content || "I can help with StakeX plans, returns, referrals, and security.";
+        setMessages((prev) => [...prev, { role: "assistant", text: best }]);
+      }
       setLoading(false);
       return;
     }
