@@ -32,7 +32,8 @@ body {
 }
 
 h1, h2, h3 {
-  font-family: var(--font-display), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: inherit;
+  letter-spacing: -0.025em;
 }
 
 .container {
@@ -275,7 +276,12 @@ h1, h2, h3 {
   gap: 24px;
 }
 
-.metric-val {
+.hero-kicker,
+.section-kicker,
+.step-idx,
+.stat-num {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
   display: block;
   font-size: 1.15rem;
   font-weight: 700;
