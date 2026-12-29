@@ -24,7 +24,7 @@ export default function Home() {
       <header className="site-header">
         <div className="container nav-inner">
           <a href="#" className="brand" aria-label="StakeX Home">
-            <img src="/logo.png" alt="StakeX" className="brand-logo" height={34} />
+            <img src="logo.png" alt="StakeX" className="brand-logo" height={34} />
           </a>
           <nav className="nav-links" aria-label="Primary Navigation">
             <a href="#strategy">Strategy</a>
@@ -435,7 +435,7 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <img src="/logo.png" alt="StakeX" className="brand-logo brand-logo-sm" height={26} />
+          <img src="logo.png" alt="StakeX" className="brand-logo brand-logo-sm" height={26} />
           <p className="footer-copy">
             StakeX Financial AG · Bahnhofstrasse 42, 8001 Zürich, Switzerland · &copy; 2026
           </p>
