@@ -103,7 +103,7 @@ export default function StakeXAgent() {
             <div className="ai-header-brand">
               <span className="ai-header-dot" aria-hidden="true" />
               <div>
-                <div className="ai-panel-title">StakeX Intelligence</div>
+                <div className="ai-panel-title">StakeX</div>
                 <div className="ai-panel-sub">Online</div>
               </div>
             </div>
@@ -162,8 +162,8 @@ export default function StakeXAgent() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Message StakeX Intelligence..."
-                aria-label="Message StakeX Intelligence"
+                placeholder="Message StakeX..."
+                aria-label="Message StakeX"
               />
               <button
                 type="submit"
